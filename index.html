@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الذكاء الاصطناعي و ChatGPT للمبرمجين المبتدئين</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --primary-color: #1e3a8a;
+            --secondary-color: #2563eb;
+            --border-color: #e2e8f0;
+        }
+
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f1f5f9;
+            --primary-color: #60a5fa;
+            --secondary-color: #3b82f6;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            direction: rtl;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #ffffff;
+            padding: 35px 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .interactive-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            background-color: var(--card-bg);
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        button {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 15px;
+            font-family: inherit;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        #welcomeBox {
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            font-size: 21px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .card ul {
+            padding-right: 22px;
+            margin-bottom: 10px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: right;
+            border: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            font-size: 15px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 21px;
+            }
+            .interactive-bar {
+                flex-direction: column;
+            }
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>تأثير الذكاء الاصطناعي وأداة ChatGPT على المبرمجين المبتدئين</h1>
+            <p>مقرر: تطبيقات الإنترنت والمنصات الإلكترونية | إشراف: د/ مها زغلول</p>
+        </header>
+
+        <div class="interactive-bar">
+            <button onclick="showWelcome()">👋 اضغط لعرض رسالة الترحيب</button>
+            <button onclick="toggleDarkMode()">🌓 تغيير مظهر الصفحة (ليلي / نهاري)</button>
+            <button onclick="toggleSummary()">👁️ إظهار / إخفاء ملخص البحث</button>
+            <div id="welcomeBox"></div>
+        </div>
+
+        <section class="card">
+            <h2>1. مقدمة عن الذكاء الاصطناعي في البرمجة</h2>
+            <p>
+                شهد مجال تطوير البرمجيات نقلة نوعية مع ظهور نماذج الذكاء الاصطناعي التوليدي، وعلى رأسها أداة <strong>ChatGPT</strong>. لم تعد هذه الأدوات مجرد محركات بحث تقليدية، بل أصبحت مساعداً برمجياً ذكياً يرافق المبرمج المبتدئ خطوة بخطوة.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>2. كيف يساعد ChatGPT المبرمجين المبتدئين؟</h2>
+            <ul>
+                <li><strong>شرح المفاهيم المعقدة:</strong> تبسيط لغات البرمجة مثل HTML و CSS و JavaScript بأسلوب سهل مع أمثلة عملية.</li>
+                <li><strong>اكتشاف الأخطاء البرمجية (Debugging):</strong> تحليل الأكواد وتحديد أماكن الأخطاء واقتراح الحلول الفورية لها.</li>
+                <li><strong>تسريع التعلم وبناء المشاريع:</strong> تقديم هياكل مبدئية للمشاريع مما يكسر رهبة البداية لدى المبتدئين.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>3. مقارنة بين التعلم التقليدي والتعلم بمساعدة الذكاء الاصطناعي</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>وجه المقارنة</th>
+                        <th>التعلم التقليدي</th>
+                        <th>التعلم بمساعدة ChatGPT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>سرعة حل الأخطاء</td>
+                        <td>تستغرق وقتاً طويلاً في البحث</td>
+                        <td>فورية مع شرح سبب الخطأ</td>
+                    </tr>
+                    <tr>
+                        <td>تخصيص الشرح</td>
+                        <td>محتوى ثابت للجميع</td>
+                        <td>شرح مخصص حسب مستوى المبتدئ</td>
+                    </tr>
+                    <tr>
+                        <td>الاعتمادية</td>
+                        <td>تعتمد على الفهم الذاتي الكامل</td>
+                        <td>تتطلب الحذر من النسخ دون فهم</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card" id="summarySection">
+            <h2>4. الخلاصة والتوصيات</h2>
+            <p>
+                يُعد ChatGPT أداة تعليمية قوية إذا استُخدم كـ <strong>معلّم شخصي</strong> لفهم المنطق البرمجي وليس كبديل عن التفكير. يُنصح المبرمج المبتدئ بكتابة الكود بنفسه أولاً، ثم الاستعانة بالذكاء الاصطناعي للمراجعة والتحسين.
+            </p>
+        </section>
+
+        <footer>
+            <p><strong>إعداد الطالبة:</strong> بسملة محمد عبدالمنعم محمد شتا</p>
+            <p><strong>الكود:</strong> 2503587 | <strong>الفرقة / الشعبة:</strong> جروب أ - سكشن 36</p>
+            <p>معهد الدلتا العالي لنظم المعلومات الإدارية والمحاسبية</p>
+        </footer>
+    </div>
+
+    <script>
+        function showWelcome() {
+            const msg = "أهلاً بك في صفحة بحثي حول الذكاء الاصطناعي و ChatGPT! أتمنى لك قراءة ممتعة ومفيدة 🌟";
+            alert(msg);
+            document.getElementById("welcomeBox").innerText = msg;
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+        }
+
+        function toggleSummary() {
+            const section = document.getElementById("summarySection");
+            if (section.style.display === "none") {
+                section.style.display = "block";
+            } else {
+                section.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
